@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#0b3a4a" />
+    <title>WaveSling</title>
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <header id="top-bar">
+        <div class="brand">
+          <strong>WaveSling</strong>
+          <span id="course-label">Calm Cove · Wooden Raft</span>
+        </div>
+        <div class="top-actions">
+          <div id="coin-pill" class="pill">🪙 <span id="coin-count">0</span></div>
+          <button id="btn-mute" class="icon-btn" type="button" aria-label="Mute">🔊</button>
+          <button id="btn-shop" class="icon-btn" type="button">Shop</button>
+        </div>
+      </header>
+
+      <div id="best-pill" class="best-pill">Best 0 m</div>
+
+      <div id="speedo" class="speedo hidden">
+        <div class="speedo-label">SPEED</div>
+        <div id="speedo-value">0</div>
+        <div class="speedo-track"><div id="speedo-fill"></div></div>
+        <div id="distance-readout">0 m</div>
+      </div>
+
+      <div id="run-controls" class="run-controls hidden">
+        <div class="steer-pad">
+          <button id="btn-left" type="button">◀</button>
+          <button id="btn-right" type="button">▶</button>
+        </div>
+        <div class="pitch-pad">
+          <button id="btn-up" type="button">TRIM ▲</button>
+          <button id="btn-down" type="button">TRIM ▼</button>
+        </div>
+        <button id="btn-nitro" class="nitro-btn hidden" type="button">NITRO</button>
+      </div>
+
+      <p id="hint" class="hint">Drag the boat back on the slingshot, then release to launch.</p>
+
+      <footer id="upgrade-bar">
+        <button id="btn-slingshot" class="upgrade" type="button">
+          <span class="upgrade-name">Slingshot</span>
+          <span id="sling-level" class="upgrade-level">Lv 1</span>
+          <span id="sling-cost" class="upgrade-cost">25</span>
+        </button>
+        <button id="btn-boat" class="upgrade" type="button">
+          <span class="upgrade-name">Boat</span>
+          <span id="boat-level" class="upgrade-level">0 / 4</span>
+          <span id="boat-cost" class="upgrade-cost">35</span>
+        </button>
+        <button id="btn-income" class="upgrade" type="button">
+          <span class="upgrade-name">Income</span>
+          <span id="income-level" class="upgrade-level">Lv 1</span>
+          <span id="income-cost" class="upgrade-cost">30</span>
+        </button>
+        <button id="btn-nitro-ad" class="upgrade nitro-upgrade" type="button">
+          <span class="upgrade-name">Nitro Booster</span>
+          <span class="upgrade-level">TEST Rewarded Ad</span>
+          <span class="upgrade-cost">Watch</span>
+        </button>
+      </footer>
+
+      <div id="age-modal" class="modal">
+        <div class="modal-card">
+          <h1>Welcome to WaveSling</h1>
+          <p>Please choose an age group so we can keep the harbor friendly for everyone. This is stored only on this device.</p>
+          <div class="modal-actions">
+            <button id="age-under13" class="primary" type="button">Under 13</button>
+            <button id="age-13plus" class="primary" type="button">13+</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="results-modal" class="modal hidden">
+        <div class="modal-card">
+          <h2 id="results-title">Run complete</h2>
+          <p id="results-copy">You skimmed 0 m.</p>
+          <p id="results-coins" class="coin-line">+0 coins</p>
+          <div class="modal-actions stacked">
+            <button id="btn-double-ad" class="ad-btn" type="button">TEST Rewarded Ad · 2x Coins</button>
+            <button id="btn-next-course" class="primary hidden" type="button">Next Course</button>
+            <button id="btn-continue" class="primary" type="button">Continue</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ad-modal" class="modal hidden">
+        <div class="modal-card">
+          <h2>TEST Rewarded Ad</h2>
+          <p id="ad-copy">Simulated ad playing… this is a clearly labeled test placement, not a real network.</p>
+          <div class="ad-timer" id="ad-timer">2</div>
+        </div>
+      </div>
+
+      <aside id="shop-drawer" class="shop hidden">
+        <div class="shop-head">
+          <h2>Harbor Shop</h2>
+          <button id="btn-shop-close" type="button">Close</button>
+        </div>
+        <p class="shop-note">All purchases below are simulated TEST buttons. No real charges.</p>
+        <button class="shop-item" data-shop="removeAds" type="button">
+          <strong>Remove Ads</strong><span>$2.99 TEST</span>
+        </button>
+        <button class="shop-item" data-shop="starterPack" type="button">
+          <strong>Starter Pack</strong><span>$3.99 TEST</span>
+        </button>
+        <button class="shop-item" data-shop="coinsSmall" type="button">
+          <strong>Coin Pack S · 400</strong><span>$0.99 TEST</span>
+        </button>
+        <button class="shop-item" data-shop="coinsMedium" type="button">
+          <strong>Coin Pack M · 1400</strong><span>$2.99 TEST</span>
+        </button>
+        <button class="shop-item" data-shop="coinsLarge" type="button">
+          <strong>Coin Pack L · 4200</strong><span>$6.99 TEST</span>
+        </button>
+      </aside>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
