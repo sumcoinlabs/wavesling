@@ -1,4 +1,4 @@
-export type AgeGroup = "under13" | "13plus";
+export type AgeGroup = "under16" | "16plus";
 
 export type RunPhase = "dock" | "aiming" | "running" | "ended";
 

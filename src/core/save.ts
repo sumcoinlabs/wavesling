@@ -36,7 +36,10 @@ function asBool(value: unknown, fallback: boolean): boolean {
 }
 
 function asAge(value: unknown): AgeGroup | null {
-  return value === "under13" || value === "13plus" ? value : null;
+  // Saves written by the old Under 13 / 13+ gate are carried over to the 16+ checkbox.
+  if (value === "under16" || value === "under13") return "under16";
+  if (value === "16plus" || value === "13plus") return "16plus";
+  return null;
 }
 
 function clampParts(value: unknown): number {

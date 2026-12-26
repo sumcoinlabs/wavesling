@@ -39,7 +39,7 @@ describe("save logic", () => {
     save.unlockedLevels = 2;
     save.bestDistance = [44.5, 12, 0];
     save.mute = true;
-    save.ageGroup = "under13";
+    save.ageGroup = "under16";
     save.nitroLevel = 2;
     writeSave(storage, save);
 
@@ -51,7 +51,7 @@ describe("save logic", () => {
     expect(loaded.unlockedLevels).toBe(2);
     expect(loaded.bestDistance[0]).toBe(44.5);
     expect(loaded.mute).toBe(true);
-    expect(loaded.ageGroup).toBe("under13");
+    expect(loaded.ageGroup).toBe("under16");
     expect(loaded.nitroLevel).toBe(2);
   });
 
@@ -82,5 +82,12 @@ describe("save logic", () => {
     const nitro = grantNitroFromAd(packed);
     expect(nitro.nitroLevel).toBeGreaterThanOrEqual(1);
     expect(nitro.nitroCharges).toBeGreaterThan(packed.nitroCharges);
+  });
+
+  it("carries old Under 13 / 13+ answers over to the 16+ checkbox", () => {
+    expect(sanitizeSave({ ageGroup: "under13" }).ageGroup).toBe("under16");
+    expect(sanitizeSave({ ageGroup: "13plus" }).ageGroup).toBe("16plus");
+    expect(sanitizeSave({ ageGroup: "16plus" }).ageGroup).toBe("16plus");
+    expect(sanitizeSave({ ageGroup: "under16" }).ageGroup).toBe("under16");
   });
 });

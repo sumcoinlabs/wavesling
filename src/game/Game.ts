@@ -110,8 +110,10 @@ export class Game {
   }
 
   private bindUi(): void {
-    el("age-under13").addEventListener("click", () => this.chooseAge("under13"));
-    el("age-13plus").addEventListener("click", () => this.chooseAge("13plus"));
+    el("age-continue").addEventListener("click", () => {
+      const checked = (el("age-16plus") as HTMLInputElement).checked;
+      this.chooseAge(checked ? "16plus" : "under16");
+    });
     el("btn-mute").addEventListener("click", () => this.toggleMute());
     el("btn-shop").addEventListener("click", () => this.toggleShop(true));
     el("btn-shop-close").addEventListener("click", () => this.toggleShop(false));
@@ -372,7 +374,7 @@ export class Game {
     this.world.setLevel(this.save.currentLevel, this.course);
   }
 
-  private chooseAge(group: "under13" | "13plus"): void {
+  private chooseAge(group: "under16" | "16plus"): void {
     this.save.ageGroup = group;
     this.persist();
     this.syncAgeModal();
@@ -474,8 +476,7 @@ export class Game {
   }
 
   private buyShop(id: string): void {
-    const parentNote = this.save.ageGroup === "under13" ? " Ask a grown-up before any real store purchase." : "";
-    const ok = window.confirm(`TEST purchase only. No real charge.${parentNote}`);
+    const ok = window.confirm("TEST purchase only. No real charge.");
     if (!ok) return;
     if (id === "removeAds") this.save = applyRemoveAds(this.save);
     if (id === "starterPack") this.save = applyStarterPack(this.save);
@@ -521,7 +522,7 @@ export class Game {
   private exposeDebug(): void {
     window.__WS = {
       ready: true,
-      skipAge: (group = "13plus") => this.chooseAge(group),
+      skipAge: (group = "16plus") => this.chooseAge(group),
       getState: () => ({
         phase: this.phase,
         coins: this.save.coins,
@@ -538,7 +539,7 @@ export class Game {
       buyBoat: () => this.buyBoat(),
       buySlingshot: () => this.buySlingshot(),
       launch: (power = 1) => {
-        if (this.save.ageGroup === null) this.chooseAge("13plus");
+        if (this.save.ageGroup === null) this.chooseAge("16plus");
         if (this.phase !== "dock" && this.phase !== "aiming") return false;
         this.releaseLaunch(power);
         return true;

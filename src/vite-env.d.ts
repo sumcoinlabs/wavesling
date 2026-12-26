@@ -2,7 +2,7 @@
 
 interface WaveSlingDebug {
   ready: boolean;
-  skipAge: (group?: "under13" | "13plus") => void;
+  skipAge: (group?: "under16" | "16plus") => void;
   getState: () => Record<string, unknown>;
   buyBoat: () => boolean;
   buySlingshot: () => boolean;
